@@ -1,0 +1,130 @@
+cart = []
+
+def show_cart():
+    if len(cart) == 0:
+        print("Your cart is empty.")
+        return
+
+    print("\n--- CART ITEMS ---")
+    total = 0
+
+    for index, item in enumerate(cart):
+        subtotal = item["qty"] * item["price"]
+        total += subtotal
+        print(f'{index} - {item["name"]} | Qty: {item["qty"]} | Price: {item["price"]} | Subtotal: {subtotal}')
+
+    print("Total Cost:", total)
+
+
+def add_item():
+    name = input("Enter item name: ")
+
+    try:
+        qty = int(input("Enter quantity: "))
+        price = float(input("Enter price: "))
+    except ValueError:
+        print("Invalid input. Quantity must be number and price must be numeric.")
+        return
+
+    item = {
+        "name": name,
+        "qty": qty,
+        "price": price
+    }
+
+    cart.append(item)
+    print("Item added successfully.")
+
+
+def update_item():
+    if len(cart) == 0:
+        print("Cart is empty.")
+        return
+
+    show_cart()
+
+    try:
+        index = int(input("Enter item index to update: "))
+        if 0 <= index < len(cart):
+
+            name = input("Enter new item name: ")
+            qty = int(input("Enter new quantity: "))
+            price = float(input("Enter new price: "))
+
+            cart[index]["name"] = name
+            cart[index]["qty"] = qty
+            cart[index]["price"] = price
+
+            print("Item updated successfully.")
+        else:
+            print("Invalid index.")
+
+    except ValueError:
+        print("Invalid input.")
+
+
+def delete_item():
+    if len(cart) == 0:
+        print("Cart is empty.")
+        return
+
+    show_cart()
+
+    try:
+        index = int(input("Enter item index to delete: "))
+        if 0 <= index < len(cart):
+            cart.pop(index)
+            print("Item deleted successfully.")
+        else:
+            print("Invalid index.")
+
+    except ValueError:
+        print("Invalid input.")
+
+
+def checkout():
+    if len(cart) == 0:
+        print("Cart is empty.")
+        return
+
+    total = 0
+    for item in cart:
+        total += item["qty"] * item["price"]
+
+    print("\nFinal Total:", total)
+    print("Thank you for shopping!")
+
+
+while True:
+
+    print("\n--- SHOPPING CART MENU ---")
+    print("1. Show Cart")
+    print("2. Add Item")
+    print("3. Update Item")
+    print("4. Delete Item")
+    print("5. Checkout")
+    print("6. Exit")
+
+    choice = input("Enter choice (1-6): ")
+
+    if choice == "1":
+        show_cart()
+
+    elif choice == "2":
+        add_item()
+
+    elif choice == "3":
+        update_item()
+
+    elif choice == "4":
+        delete_item()
+
+    elif choice == "5":
+        checkout()
+
+    elif choice == "6":
+        print("Exiting program...")
+        break
+
+    else:
+        print("Invalid choice.")
